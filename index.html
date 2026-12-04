@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>2027：AI 從規模競賽轉向效率與價值的關鍵分水嶺｜黃欽勇產業洞察簡報</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script defer src="assets/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-control: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --tag-surface: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Non-Latin script first) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--border-control);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* 3. Shared tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Type scale - Narrative */
+      --display-size: clamp(2rem, 1.35rem + 3vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    a {
+      color: var(--secondary);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover { color: var(--on-surface); }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 65ch;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .section-deck {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 65ch;
+      line-height: 1.48;
+    }
+
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.2rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    p.prose {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tag-surface);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Quick navigation strip inside masthead */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .quick-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quick-nav a:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Hero KPI grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .kpi-card--highlight {
+      border-top: 3px solid var(--primary-container);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.25rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .kpi-delta {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Asymmetric split layouts */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-grid--reverse {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn[aria-pressed="true"],
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-gold[aria-pressed="true"],
+    .btn-gold.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Form / Slider Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="number"] {
+      height: 44px;
+      padding: 0 var(--space-sm);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Interactive result readout strip */
+    .sim-outputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .sim-metric {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .sim-metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .sim-metric-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+    .status-positive { color: var(--positive); }
+    .status-warning { color: var(--warning); }
+    .status-error { color: var(--error); }
+
+    /* Chart containers */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      margin-top: var(--space-md);
+    }
+    .chart-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Section 02 Keyword cards & Checkpoint */
+    .keyword-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .kw-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .kw-btn:hover { background: var(--surface-container); }
+    .kw-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .kw-btn[aria-selected="true"] .kw-sub {
+      color: var(--primary-container);
+    }
+    .kw-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .kw-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    /* Container query wrapper for interactive detail panels */
+    .card-wrapper { container-type: inline-size; }
+    .detail-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    @container (min-width: 540px) {
+      .detail-split {
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      }
+    }
+
+    /* Tables */
+    .brief-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    table.brief-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.9375rem;
+    }
+    table.brief-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+    }
+    table.brief-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.brief-table .num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Framework Interactive Stepper (Section 03) */
+    .step-track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 2px;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover { background: var(--surface-container-high); }
+    .step-btn[aria-selected="true"] {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .step-btn[aria-selected="true"] .step-code {
+      color: var(--primary-container);
+    }
+    .step-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .step-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* SVG Diagram styles using CSS variables only */
+    .svg-schematic {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: var(--space-md) 0;
+    }
+    .svg-node {
+      fill: var(--surface-container);
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-node.is-active {
+      fill: var(--primary-container);
+      stroke: var(--outline);
+      stroke-width: 2;
+    }
+    .svg-node-text {
+      fill: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .svg-node-sub {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: 11px;
+    }
+    .svg-arrow {
+      stroke: var(--secondary);
+      stroke-width: 1.75;
+      fill: none;
+    }
+
+    /* Business Timeline & 3-Pillar grid (Section 04) */
+    .milestone-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .milestone-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .milestone-year {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Collapsible secondary details */
+    details.brief-details {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin-top: var(--space-md);
+    }
+    details.brief-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--on-surface);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.brief-details summary::-webkit-details-marker { display: none; }
+    details.brief-details[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    /* Footer */
+    footer.dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    @media (max-width: 840px) {
+      .split-grid,
+      .split-grid--reverse {
+        grid-template-columns: 1fr;
+      }
+      .keyword-grid {
+        grid-template-columns: 1fr;
+      }
+      .step-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .slider-pair {
+        grid-template-columns: 1fr;
+      }
+      .step-track {
+        grid-template-columns: 1fr;
+      }
+      .figure-card,
+      .aside-box {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Mobile reading, predictable chart sizing, and scoped scrolling. */
+    :root { --label-size: 0.875rem; }
+    html { font-size: 100%; }
+    body { font-size: var(--body-size); }
+    html, body { overflow-x: visible; }
+    .page-grid { width: 100%; overflow: visible; }
+    h1, h2, h3, h4, p, button, a, .dossier-meta, .tag-chip,
+    .dossier-pill, .kpi-value, .sim-metric-val { overflow-wrap: anywhere; }
+    .title { line-height: 1.35; text-wrap: pretty; }
+    h2.section-title { line-height: 1.4; }
+    section, [id] { scroll-margin-top: 1rem; }
+    .figure-card, .aside-box { padding: clamp(1rem, 2.4vw, 1.5rem); }
+    .btn, .quick-nav a {
+      min-height: 44px; min-width: 44px; padding-block: 0.625rem;
+      line-height: 1.5; white-space: normal; touch-action: manipulation;
+    }
+    .kw-btn, .step-btn { min-height: 44px; touch-action: manipulation; }
+    .dossier-pill, .tag-chip, .index-num { white-space: normal; line-height: 1.5; overflow-wrap: anywhere; }
+    .quick-nav .index-num { flex: 0 0 auto; }
+    input[type="number"] { width: 100%; font-size: 1rem; }
+    .chart-scroll, .diagram-scroll, .brief-table-wrap {
+      max-width: 100%; overflow-x: auto;
+      -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    }
+    .chart-wrap { height: 340px; min-height: 0 !important; margin-top: 0; }
+    .chart-scroll { margin-top: var(--space-md); }
+    .chart-scroll .chart-wrap { min-width: 440px; }
+    .chart-scroll--import .chart-wrap { min-width: 640px; height: 320px; }
+    canvas { display: block; max-width: 100%; }
+    .brief-table { min-width: 36rem; }
+    .brief-table th, .brief-table td { min-width: 8rem; }
+    .chart-data .brief-table { min-width: 28rem; }
+    .svg-schematic { display: block; min-width: 600px; margin-block: 0.5rem; }
+    .scroll-hint { margin-block: 0.5rem; color: var(--on-surface-variant); font-size: 0.875rem; line-height: 1.65; }
+    .brief-details summary { gap: 0.5rem; flex-wrap: wrap; min-height: 44px; }
+    .reveal-section.is-pending { opacity: 1; transform: none; }
+    .skip-link {
+      position: absolute; left: 1rem; top: 0.5rem; z-index: 10;
+      transform: translateY(-200%); padding: 0.75rem 1rem;
+      background: var(--background); color: var(--primary);
+    }
+    .skip-link:focus { transform: none; }
+    @media (max-width: 840px) {
+      .split-grid, .split-grid--reverse, .keyword-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: 1rem; grid-template-columns: minmax(0, 1fr); gap: 2rem;
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+        padding-bottom: max(2rem, env(safe-area-inset-bottom));
+      }
+      .title { font-size: clamp(1.875rem, 6.5vw, 2.25rem); }
+      .standfirst, .prose { line-height: 1.8; }
+      .quick-nav, .btn-row { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+      .btn-row .btn { width: 100%; text-align: left; justify-content: flex-start; }
+      .slider-pair, .step-track { grid-template-columns: minmax(0, 1fr); }
+      .dossier-bar { align-items: flex-start; }
+    }
+    @media print {
+      .chart-scroll, .diagram-scroll, .brief-table-wrap { overflow: visible; }
+      .chart-scroll .chart-wrap, .svg-schematic, .brief-table { min-width: 0; width: 100%; }
+      .skip-link, .scroll-hint { display: none; }
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#sec-capital">跳至主要內容</a>
+  <div class="page-grid">
+
+    <!-- OPENING MASTHEAD -->
+    <header aria-label="簡報封面與關鍵指標">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">BRIEFING</span>
+          <span class="dossier-meta">2026.12.03 · 理財生活通專訪洞察 · DIGITIMES 創辦人 黃欽勇</span>
+        </div>
+        <span class="dossier-meta">產業戰略與資本結構簡報</span>
+      </div>
+
+      <h1 class="title">2027：AI 從「規模競賽」轉向「效率與價值」的關鍵分水嶺</h1>
+      <p class="standfirst">
+        當全球前 15 大雲端服務商把超過 100% 的營業利益砸進資本支出，自由現金流與記憶體供給正迫使賽局換檔。從「新黃仁勳時代」的技術檢驗點、台灣 1.55 兆美元上市櫃電子業底氣，到「定義、定位、定價」的智庫與供應鏈方法論，完整拆解 2027 年的真正考題。
+      </p>
+
+      <nav class="quick-nav" aria-label="章節快速導覽">
+        <a href="#sec-capital"><span class="index-num">01</span> 資本支出臨界點</a>
+        <a href="#sec-jensen"><span class="index-num">02</span> 新黃仁勳時代與 Memory First</a>
+        <a href="#sec-frameworks"><span class="index-num">03</span> Scale 四部曲 × 洞察四階梯</a>
+        <a href="#sec-business"><span class="index-num">04</span> 定義・定位・定價與接棒</a>
+        <a href="#sec-geopolitics"><span class="index-num">05</span> 全球進口版圖與天地人賽局</a>
+      </nav>
+
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-card--highlight">
+          <span class="kpi-label">CSP 資本支出 / 營業利益比</span>
+          <span class="kpi-value">&gt; 100%</span>
+          <span class="kpi-delta">2025 年為 68%，2026–2027 連續破百</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">台灣上市櫃電子業近四季總營收</span>
+          <span class="kpi-value">1.55 兆美元</span>
+          <span class="kpi-delta">較前一年 1.09 兆成長 40%（約 1,100 家）</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">NVIDIA 單季營收跳升倍數</span>
+          <span class="kpi-value">16 倍</span>
+          <span class="kpi-delta">2023 Q1 71.9 億 → 近季 1,158 億美元</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">台灣出口電子產品貢獻度</span>
+          <span class="kpi-value">80%</span>
+          <span class="kpi-delta">2026 年前 3 季 GDP 成長率達 13%–14%</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: CAPITAL INFLECTION -->
+    <section id="sec-capital" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · CAPITAL</span>
+          <span class="dossier-meta">雲端巨頭燒錢臨界與台灣供應鏈週轉壓力</span>
+        </div>
+        <span class="dossier-meta">資金成本與 ROIC 篩選</span>
+      </div>
+
+      <h2 class="section-title">當雲端巨頭「賺 100 塊、砸超過 100 塊」，2027 勝負回到資本報酬率</h2>
+      <p class="section-deck">
+        硬體量產都在台灣發生，當 Amazon、Google、Microsoft 等前 15 大雲端公司自由現金流吃緊，台灣代工廠所需的營運週轉金同步倍增。
+      </p>
+
+      <div class="split-grid">
+        <div>
+          <p class="prose">
+            黃欽勇在訪談中點出一個必須提前一年盯緊的財務轉折：全球前 15 大雲端服務商（CSP）在 2025 年已將營業利益的 <strong>68%</strong> 投入資本支出（CapEx）；然而到了 2026 年與即將進入的 2027 年，這項比例雙雙突破 <strong>100%</strong>——意味著「今年賺 100 塊，卻要砸進 100 塊以上」，自由現金流（Free Cash Flow）必然不足。
+          </p>
+          <p class="prose">
+            資本支出狂飆直接傳導至台灣的量產現場。以<strong>緯創</strong>為例，去年營收約 706 億美元，今年預估推升至約 1,400 億美元，背後所需的營運資金（Working Capital）隨之從 100 億美元倍增至 <strong>200 億美元</strong>。放眼整體台灣約 1,100 家上市櫃電子公司，1.55 兆美元產值背後需要 2,000 至 3,000 億美元的營運週轉金支撐。
+          </p>
+          <p class="prose">
+            當美元強勢與利率水準墊高資金成本，2027 年市場不再無差別追逐規模，而是嚴格檢視誰的<strong>資本獲利報酬率</strong>更高、誰能以更少資本創造更穩健現金流。
+          </p>
+
+          <div class="aside-box">
+            <h3 class="card-title">隱形冠軍升級：不是只有晶圓代工，而是「千金股」生態系</h3>
+            <p class="prose" style="margin-bottom: 0;">
+              台灣高峰期曾出現五、六十家股價破千元的「千金股」，許多並非傳統認知的電子廠，而是精密機械與關鍵零組件的升級成果：包括做伺服器滑軌的<strong>川湖</strong>、遠端伺服器管理晶片的<strong>信驊</strong>、自稱「打鐵」卻打進高階伺服器機殼的<strong>勤誠</strong>，以及專攻半導體測試機座的<strong>穎威</strong>。先蹲下做前瞻投資，才有跳起來的資本回報。
+            </p>
+          </div>
+        </div>
+
+        <div class="figure-card" aria-label="CSP 資本支出與營運資金壓力互動模擬器">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 class="card-title">互動模型：CSP 資本支出比與供應鏈週轉壓力</h3>
+            <span class="tag-chip">基準參照：緯創 706→1,400 億美元模型</span>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-sm); margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-gold" id="preset-2025" onclick="applyCapexPreset(68, 'base', this)">2025 基準 (68%)</button>
+            <button type="button" class="btn btn-gold is-active" id="preset-2027" onclick="applyCapexPreset(105, 'tight', this)">2026–2027 現實 (&gt;100%)</button>
+            <button type="button" class="btn btn-gold" id="preset-extreme" onclick="applyCapexPreset(115, 'tight', this)">高利率＋擴張壓力 (115%)</button>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="slider-capex">調整全球前 15 大 CSP「資本支出 / 營業利益」比重 (%)</label>
+            <div class="slider-pair">
+              <input type="range" id="slider-capex" min="60" max="120" step="1" value="105" oninput="syncCapexFromSlider(this.value)">
+              <input type="number" id="input-capex" aria-label="資本支出佔營業利益比重，60 至 120%" inputmode="numeric" onchange="commitCapexNumber()" onblur="commitCapexNumber()" min="60" max="120" step="1" value="105" oninput="syncCapexFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-top: var(--space-md);">
+            <span class="control-label">宏觀資金與匯率環境</span>
+            <div class="btn-row">
+              <button type="button" class="btn" id="macro-base" aria-pressed="false" onclick="setMacroMode('base')">溫和利率環境</button>
+              <button type="button" class="btn is-active" id="macro-tight" aria-pressed="true" onclick="setMacroMode('tight')">美元升值 × 資金成本上升</button>
+            </div>
+          </div>
+
+          <div class="sim-outputs" aria-live="polite">
+            <div class="sim-metric">
+              <div class="sim-metric-label">CSP 自由現金流餘裕</div>
+              <div class="sim-metric-val status-error" id="out-fcf">-5%（吃緊）</div>
+            </div>
+            <div class="sim-metric">
+              <div class="sim-metric-label">ODM 週轉金規模推估</div>
+              <div class="sim-metric-val" id="out-wc">206 億美元</div>
+            </div>
+            <div class="sim-metric">
+              <div class="sim-metric-label">2027 市場篩選重點</div>
+              <div class="sim-metric-val status-warning" id="out-regime" style="font-size: 1rem;">高資本報酬與現金流紀律</div>
+            </div>
+          </div>
+
+          <p class="scroll-hint">圖表可左右滑動，完整數值可展開下方表格。</p>
+          <div class="chart-scroll" role="region" tabindex="0" aria-label="資本支出比重圖表，可左右滑動"><div class="chart-wrap">
+            <canvas role="img" id="capex-chart" aria-label="CSP 資本支出佔營業利益比重比較圖"></canvas>
+          </div></div>
+          <details class="brief-details chart-data"><summary>查看資本支出圖表數值</summary>
+            <div class="brief-table-wrap" role="region" tabindex="0" aria-label="資本支出比重數值，可左右滑動"><table class="brief-table" aria-label="資本支出佔營業利益比重"><thead><tr><th scope="col">年份與情境</th><th scope="col">資本支出比重</th></tr></thead><tbody><tr><th scope="row">2025 年實績</th><td>68%</td></tr><tr><th scope="row">2026 年預估</th><td>102%</td></tr><tr><th scope="row">2027 情境模擬</th><td id="capex-data-current">105%</td></tr></tbody></table></div></details>
+          <p class="chart-caption">
+            資料來源：2026.12.03 黃欽勇專訪數據整理（2025 年 68%、2026–2027 年預估均超過 100%；緯創營收 706 億推升至 1,400 億美元情境）。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: NEW JENSEN HUANG ERA & MEMORY FIRST -->
+    <section id="sec-jensen" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · SILICON &amp; MEMORY</span>
+          <span class="dossier-meta">新黃仁勳時代三把鑰匙與晶片架構洗牌</span>
+        </div>
+        <span class="dossier-meta">2027.05–06 關鍵驗收點</span>
+      </div>
+
+      <h2 class="section-title">不只是「後黃仁勳」，而是從 Energy、Memory 到 Vera Rubin 的效率考驗</h2>
+      <p class="section-deck">
+        2026 年 6 月初黃欽勇與黃仁勳一對一深談一小時，黃仁勳向台灣社會傳遞了三個最核心的關鍵字；而 2027 年 5 至 6 月的新晶片出貨節奏，將是檢驗整個 AI 硬體鏈的真正里程碑。
+      </p>
+
+      <div class="split-grid--reverse split-grid">
+        <div class="figure-card card-wrapper">
+          <h3 class="card-title">黃仁勳傳遞給台灣的三大關鍵字（點選檢視脈絡）</h3>
+          <div class="keyword-grid" role="tablist" aria-label="黃仁勳三大關鍵字">
+            <button type="button" class="kw-btn" role="tab" aria-selected="true" id="kw-tab-energy" onclick="selectKeyword('energy')">
+              <span class="kw-sub">KEYWORD 01</span>
+              <span class="kw-title">Energy 能源</span>
+            </button>
+            <button type="button" class="kw-btn" role="tab" aria-selected="false" id="kw-tab-memory" onclick="selectKeyword('memory')">
+              <span class="kw-sub">KEYWORD 02</span>
+              <span class="kw-title">Memory 記憶體</span>
+            </button>
+            <button type="button" class="kw-btn" role="tab" aria-selected="false" id="kw-tab-rubin" onclick="selectKeyword('rubin')">
+              <span class="kw-sub">KEYWORD 03</span>
+              <span class="kw-title">Vera Rubin</span>
+            </button>
+          </div>
+
+          <div id="kw-panel" class="detail-split" aria-live="polite" style="padding-top: var(--space-sm); border-top: var(--card-border);">
+            <div>
+              <span class="index-num" id="kw-badge">01 · 算力物理上限</span>
+              <h4 id="kw-heading" style="font-family: var(--font-headline); font-size: 1.25rem; margin: var(--space-xs) 0;">電力供給決定資料中心落地的速度</h4>
+              <p class="prose" id="kw-body" style="margin-bottom: 0;">
+                黃仁勳將 Energy 放在第一順位，點出 AI 競賽的瓶頸已從單純算力轉向電力基礎設施。對台灣而言，國際客戶確實高度關切穩定供電問題，能源已是台灣製造業能否繼續承接全球訂單的戰略前提。
+              </p>
+            </div>
+            <div class="aside-box" style="margin-top: 0;">
+              <span class="kpi-label" id="kw-stat-label">核心追蹤檢查點</span>
+              <div class="value" id="kw-stat-val" style="font-size: 1.5rem; margin: var(--space-xs) 0;">最優先基礎條件</div>
+              <p id="kw-stat-note" style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0;">
+                觀察指標：雲端廠資料中心建置與高密度機櫃電力配套進度。
+              </p>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--section-rule);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <h3 class="card-title" style="margin: 0;">晶片版圖多元競合與「Memory First」切換</h3>
+              <div class="btn-row" role="group" aria-label="晶片與架構視角切換">
+                <button type="button" class="btn is-active" id="chip-btn-gpu" aria-pressed="true" onclick="setChipView('gpu')">GPU 霸主（NVIDIA）</button>
+                <button type="button" class="btn" id="chip-btn-asic" aria-pressed="false" onclick="setChipView('asic')">自研 ASIC / TPU 崛起</button>
+                <button type="button" class="btn" id="chip-btn-memory" aria-pressed="false" onclick="setChipView('memory')">Memory First 效率時代</button>
+              </div>
+            </div>
+            <div id="chip-panel" class="aside-box" aria-live="polite">
+              <p class="prose" style="margin-bottom: var(--space-xs);">
+                <strong>NVIDIA 綁定全球最強供應鏈：</strong>從 2023 年 Q1 單季營收 71.9 億美元躍升至近期單季 1,158 億美元（成長 16 倍），黃仁勳是定義全球 AI 市場規格的頂尖高手，被他點名的台灣廠商願意全力備料、投資新廠。
+              </p>
+              <p class="prose" style="margin-bottom: 0;">
+                短期內一個季度營收破千億美元的公司不可能隨意砍單，真正的觀察分水嶺落在 <strong>2027 年 5–6 月</strong>：下一代 Vera Rubin 超級晶片能否如期小量正常出貨，以及製造、雲端與資料中心接棒企業的出貨節奏。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="prose">
+            外界擔憂「沒有黃仁勳」或 AI 晶片走向多元化（GPU 與 Google TPU、Amazon 自研晶片並進，聯發科等台灣 IC 設計廠也隨之受惠）是否會動搖台灣地位。黃欽勇給出明確答案：<strong>只要 AI 需求存在，全世界沒有第二個國家能同時具備台灣的備料資金與高效率量產體系。</strong>
+          </p>
+          <p class="prose">
+            更關鍵的技術轉向在於 <strong>「Memory First」</strong>。記憶體價格持續飆升，直接壓抑 2026 至 2027 年筆電與手機的銷售量——終端銷量下跌迫使品牌廠必須極限壓低成本，反而更離不開高效率的台灣供應鏈。同時，若記憶體在 2027–2028 年持續缺貨，晶片設計思維將被迫轉向：<em>如何用最少的記憶體，賺取最大的運算價值與利潤</em>。
+          </p>
+
+          <div class="figure-card" style="margin-top: var(--space-md);">
+            <span class="index-num">台韓供應鏈共生解剖</span>
+            <h3 class="card-title" style="margin-top: var(--space-xs);">為什麼台灣對南韓貿易逆差從 370 億擴大到預估 700 億美元？</h3>
+            <p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-sm);">
+              2017 至 2025 年南韓三星營收長期徘徊在 2,200 億美元上下，2026 年受惠記憶體漲價營收上看近 5,000 億美元（儘管其手機與電視品牌虧損）。台灣對韓逆差倍增並非單純競爭失利，而是全球分工使然：
+            </p>
+            <p class="scroll-hint">表格可左右滑動。</p><div class="brief-table-wrap" role="region" tabindex="0" aria-label="台韓供應鏈分工比較，可左右滑動" style="margin-top: 0;">
+              <table class="brief-table">
+                <thead>
+                  <tr>
+                    <th>分工環節</th>
+                    <th>角色與流向</th>
+                    <th class="num">關鍵規模</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. HBM 供應</strong></td>
+                    <td>NVIDIA 向三星採購高頻寬記憶體</td>
+                    <td class="num">對韓逆差 370→700 億美元</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. 先進封裝</strong></td>
+                    <td>記憶體運抵台灣進行邏輯晶片與封裝整合</td>
+                    <td class="num">台積電核心不可替代段</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. 終端出口</strong></td>
+                    <td>成品與伺服器機櫃出口美國 CSP 巨頭</td>
+                    <td class="num">品牌價值轉向水平分工</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: TWO STRATEGIC FRAMEWORKS -->
+    <section id="sec-frameworks" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · FRAMEWORKS</span>
+          <span class="dossier-meta">基礎設施擴張演進 × 情報價值鏈升級</span>
+        </div>
+        <span class="dossier-meta">互動框架拆解</span>
+      </div>
+
+      <h2 class="section-title">Scale 四部曲與知識四階梯：「100 個圍棋初段，打不過 1 個九段」</h2>
+      <p class="section-deck">
+        在 AI 時代所有問題都有答案，決定勝負的不是讀了多少書，而是能否看懂系統擴張的脈絡，並對資料庫問出對的問題。
+      </p>
+
+      <div class="split-grid">
+        <!-- Framework A: Scale In -> Up -> Out -> Across -->
+        <div class="figure-card">
+          <span class="index-num">框架 A · 算力與組織擴張路徑</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Scale In → Up → Out → Across 四階段演進</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0 0 var(--space-md);">
+            點選下列階段，查看從單顆晶片微縮、機櫃互連到跨機房（以及知識平台打國際盃）的演進邏輯：
+          </p>
+
+          <div class="step-track" role="tablist" aria-label="Scale 四階段">
+            <button type="button" class="step-btn" role="tab" aria-selected="true" id="scale-tab-0" onclick="selectScaleStep(0)">
+              <span class="step-code">STEP 01</span>
+              <span class="step-name">Scale In</span>
+            </button>
+            <button type="button" class="step-btn" role="tab" aria-selected="false" id="scale-tab-1" onclick="selectScaleStep(1)">
+              <span class="step-code">STEP 02</span>
+              <span class="step-name">Scale Up</span>
+            </button>
+            <button type="button" class="step-btn" role="tab" aria-selected="false" id="scale-tab-2" onclick="selectScaleStep(2)">
+              <span class="step-code">STEP 03</span>
+              <span class="step-name">Scale Out</span>
+            </button>
+            <button type="button" class="step-btn" role="tab" aria-selected="false" id="scale-tab-3" onclick="selectScaleStep(3)">
+              <span class="step-code">STEP 04</span>
+              <span class="step-name">Scale Across</span>
+            </button>
+          </div>
+
+          <p class="scroll-hint">架構圖可左右滑動。</p><div class="diagram-scroll" role="region" tabindex="0" aria-label="Scale 四階段架構圖，可左右滑動"><svg class="svg-schematic" viewBox="0 0 600 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect id="svg-scale-0" class="svg-node is-active" x="8" y="16" width="122" height="76" rx="4" />
+            <text x="69" y="45" text-anchor="middle" class="svg-node-text">Scale In</text>
+            <text x="69" y="65" text-anchor="middle" class="svg-node-sub">晶片內部極致效率</text>
+
+            <path class="svg-arrow" d="M 134 54 L 154 54 M 149 49 L 154 54 L 149 59" />
+
+            <rect id="svg-scale-1" class="svg-node" x="158" y="16" width="122" height="76" rx="4" />
+            <text x="219" y="45" text-anchor="middle" class="svg-node-text">Scale Up</text>
+            <text x="219" y="65" text-anchor="middle" class="svg-node-sub">機櫃內高速互連</text>
+
+            <path class="svg-arrow" d="M 284 54 L 304 54 M 299 49 L 304 54 L 299 59" />
+
+            <rect id="svg-scale-2" class="svg-node" x="308" y="16" width="122" height="76" rx="4" />
+            <text x="369" y="45" text-anchor="middle" class="svg-node-text">Scale Out</text>
+            <text x="369" y="65" text-anchor="middle" class="svg-node-sub">機櫃與機器外連</text>
+
+            <path class="svg-arrow" d="M 434 54 L 454 54 M 449 49 L 454 54 L 449 59" />
+
+            <rect id="svg-scale-3" class="svg-node" x="458" y="16" width="134" height="76" rx="4" />
+            <text x="525" y="45" text-anchor="middle" class="svg-node-text">Scale Across</text>
+            <text x="525" y="65" text-anchor="middle" class="svg-node-sub">跨機房與國際平台</text>
+          </svg></div>
+
+          <div id="scale-detail" class="aside-box" aria-live="polite" style="margin-top: 0;">
+            <h4 id="scale-detail-title" style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">01 · Scale In：向晶片內部極限要效率</h4>
+            <p id="scale-detail-desc" class="prose" style="margin-bottom: var(--space-xs); font-size: 0.9375rem;">
+              把單顆晶片往內做深，在同樣體積與能耗下壓出最高運算效率與最低單位成本。這正是 2027 年轉向效率導向的物理起點。
+            </p>
+            <p id="scale-detail-analogy" style="margin: 0; font-size: 0.875rem; color: var(--secondary); font-weight: 600;">
+              產業對照：如同過去傳統媒體只把單則新聞寫到讓讀者看懂，仍停留在單點效率。
+            </p>
+          </div>
+        </div>
+
+        <!-- Framework B: Information -> Intelligence -> Insight -> Foresight -->
+        <div class="figure-card">
+          <span class="index-num">框架 B · 41 年產業研究方法論</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Information → Intelligence → Insight → Foresight</h3>
+          <p style="font-size: 0.9375rem; color: var(--on-surface-variant); margin: 0 0 var(--space-md);">
+            面對 1.55 兆美元供應鏈的複雜變化，單靠即時新聞（一天發 8 則）已不夠，必須把情報淬鍊成提前一年的前瞻洞察：
+          </p>
+
+          <div class="step-track" role="tablist" aria-label="情報四階梯">
+            <button type="button" class="step-btn" role="tab" aria-selected="true" id="intel-tab-0" onclick="selectIntelStep(0)">
+              <span class="step-code">LEVEL 01</span>
+              <span class="step-name">Information</span>
+            </button>
+            <button type="button" class="step-btn" role="tab" aria-selected="false" id="intel-tab-1" onclick="selectIntelStep(1)">
+              <span class="step-code">LEVEL 02</span>
+              <span class="step-name">Intelligence</span>
+            </button>
+            <button type="button" class="step-btn" role="tab" aria-selected="false" id="intel-tab-2" onclick="selectIntelStep(2)">
+              <span class="step-code">LEVEL 03</span>
+              <span class="step-name">Insight</span>
+            </button>
+            <button type="button" class="step-btn" role="tab" aria-selected="false" id="intel-tab-3" onclick="selectIntelStep(3)">
+              <span class="step-code">LEVEL 04</span>
+              <span class="step-name">Foresight</span>
+            </button>
+          </div>
+
+          <div id="intel-detail" class="aside-box" aria-live="polite" style="margin-top: 0;">
+            <h4 id="intel-title" style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">01 · Information（基礎資訊）：看後照鏡的時代</h4>
+            <p id="intel-desc" class="prose" style="margin-bottom: var(--space-xs); font-size: 0.9375rem;">
+              40 年前老闆要求研究沒去過的拉丁美洲 PC 市場，只能去圖書室翻英文電腦雜誌。Information 只要看得懂文字就能取得，但本質上是在「看後照鏡」。
+            </p>
+            <div style="background: var(--surface-container-low); padding: var(--space-sm) var(--space-md); border: var(--card-border); border-radius: var(--rounded); font-size: 0.875rem;">
+              <strong style="color: var(--secondary);">實戰應用範例：</strong>
+              <span id="intel-example">翻閱既有公開雜誌與零散即時新聞，無法形成投資與決策護城河。</span>
+            </div>
+          </div>
+
+          <details class="brief-details">
+            <summary>
+              <span>實證案例：為何 31 頁 AI 洗出的報告讓資深分析師也震驚？</span>
+              <span class="tag-chip">展開脈絡</span>
+            </summary>
+            <p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-xs);">
+              約四、五個月前，DIGITIMES 總經理（航太與南加大傳播背景）向副總經理（交大控工、美國 RPI 電機碩士、台大國企博士候選人）出了四道跨領域題目，要求<strong>完全不准手寫、全部用 AI 洗自有資料庫</strong>：
+            </p>
+            <ul style="margin: 0 0 var(--space-sm); padding-left: 1.25rem; font-size: 0.9375rem;">
+              <li>美國 6 大雲端公司（CSP）的經營策略</li>
+              <li>台灣 6 大電子專業製造商（EMS）的經營策略</li>
+              <li>4 家半導體封測廠的經營策略</li>
+              <li>6 家 ABF 載板廠的經營策略</li>
+            </ul>
+            <p class="prose" style="font-size: 0.9375rem; margin-bottom: 0;">
+              兩輪濃縮後產出極高密度的 31 頁報告，黃欽勇從週一讀到週四晚上才讀完，回家坦言「靠自己苦讀已追不上 AI」。正因如此，資深人士的價值在於知道<strong>「怎麼問對問題」與避開陷阱</strong>——如同準備對談原本需 3 小時，如今用對方法掃描資料庫只要 30 分鐘；這也是為何「100 個圍棋初段打不過 1 個圍棋九段」。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: BUSINESS MODEL & ENTREPRENEURSHIP -->
+    <section id="sec-business" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · STRATEGY</span>
+          <span class="dossier-meta">不當傳統媒體，而是「數位雲端」與知識型量販</span>
+        </div>
+        <span class="dossier-meta">創業六字訣</span>
+      </div>
+
+      <h2 class="section-title">「定義、定位、定價」：在演算法時代把情報變成高毛利護城河</h2>
+      <p class="section-deck">
+        當所有內容免費經過 Google 與 Meta 管道傳遞，媒體就成了平台的免費燃料。DIGITIMES 用 29 年「先蹲後跳」，驗證知識如何被客戶願意付上千萬元買單。
+      </p>
+
+      <div class="split-grid--reverse split-grid">
+        <div class="figure-card">
+          <h3 class="card-title">創業家六字心法檢視器</h3>
+          <div class="btn-row" role="tablist" aria-label="定義定位定價" style="margin: var(--space-sm) 0 var(--space-md);">
+            <button type="button" class="btn btn-gold is-active" role="tab" aria-selected="true" id="biz-tab-define" onclick="selectBizPillar('define')">01 定義（Define）</button>
+            <button type="button" class="btn btn-gold" role="tab" aria-selected="false" id="biz-tab-position" onclick="selectBizPillar('position')">02 定位（Position）</button>
+            <button type="button" class="btn btn-gold" role="tab" aria-selected="false" id="biz-tab-price" onclick="selectBizPillar('price')">03 定價（Price）</button>
+          </div>
+
+          <div id="biz-panel" class="aside-box" aria-live="polite" style="margin-top: 0;">
+            <span class="kpi-label" id="biz-kicker">決定做什麼、不做什麼</span>
+            <h4 id="biz-title" style="font-family: var(--font-headline); font-size: 1.2rem; margin: var(--space-xs) 0;">定義台灣供應鏈的全球稀缺性，並鎖定雙語市場</h4>
+            <p id="biz-body" class="prose" style="margin-bottom: var(--space-sm); font-size: 0.9375rem;">
+              定義出「台灣供應鏈情報」是美國市場沒有、AI 也難以直接抓取的原生洞察；同時定義市場邊界不只做中文，而是把產研成果轉化為英文版賣向全球科技公司（10 月份英文網站達 345 萬造訪人次）。
+            </p>
+            <div id="biz-proof" style="font-size: 0.875rem; color: var(--secondary); font-weight: 600;">
+              實證指標：2026 年 12 月初信義計畫區「2027 產業趨勢」論壇吸引 800 人到場、22 位研究員登台，反過來吸引 20 多家媒體、30–40 位記者採訪。
+            </div>
+          </div>
+
+          <div class="milestone-strip" aria-label="29 年經營紀律里程碑">
+            <div class="milestone-item">
+              <div class="milestone-year">第 1–2 年</div>
+              <div style="font-size: 0.875rem;">資本額 3 億虧 2 億，每月燒逾 1,000 萬</div>
+            </div>
+            <div class="milestone-item">
+              <div class="milestone-year">第 13–14 年</div>
+              <div style="font-size: 0.875rem;">第 13 年損益兩平，第 14 年起不需外部增資</div>
+            </div>
+            <div class="milestone-item">
+              <div class="milestone-year">2026.10.13</div>
+              <div style="font-size: 0.875rem;">掛牌興櫃「數位雲端類股」，三隻腳穩定變現</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="prose">
+            黃欽勇自認「1.5 代科技人」（在施振榮、苗豐強等第一代之後），創業前擔任情報中心與智庫負責人，因此從一開始就不以傳統新聞媒體思維經營。公司以「三隻腳走路」建立結構壁壘：<strong>每日 100–110 則新聞（追求速度）</strong>、<strong>每年 300 多份研究報告（建立深度）</strong>，再串接<strong>上市櫃企業財報資料庫</strong>。
+          </p>
+          <p class="prose">
+            面向下一代，他主動推動董事會改組，禮聘四位來自 MIT、西北大學、東京大學與台大不同專長領域的 50 歲世代專家擔任獨立董事，期待將「專業對話、敢於蹲下來再跳、懂得問對問題」的能力交棒給台灣年輕經理人。
+          </p>
+          <blockquote class="aside-box" style="margin: var(--space-md) 0 0;">
+            <p style="font-family: var(--font-headline); font-weight: 600; font-size: 1.1rem; margin: 0 0 var(--space-xs); color: var(--on-surface);">
+              「職業選手不在業餘場打球。面對 1.55 兆美元的頂尖企業，不能靠 Google 慢慢找資料；我們做的是用最有效率的速度，把洞見賣給決策者。」
+            </p>
+            <span class="dossier-meta">—— 黃欽勇，2026.12.03 訪談實錄摘要</span>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: GEOPOLITICS, CORNING & ENERGY -->
+    <section id="sec-geopolitics" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · GEOPOLITICS</span>
+          <span class="dossier-meta">2025 全球半導體版圖 × 歐美原創與台灣量產</span>
+        </div>
+        <span class="dossier-meta">天・地・人戰略框架</span>
+      </div>
+
+      <h2 class="section-title">歐美掌握原生技術，台灣完成商業化：台韓 45% 命脈下的安全邊際</h2>
+      <p class="section-deck">
+        美國製造業的黃金時代已經過去。當國際設備巨頭高層擔憂地緣政治時，冷靜的營收結構比口號更有說服力。
+      </p>
+
+      <div class="split-grid">
+        <div class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 class="card-title" style="margin: 0;">2025 全球半導體進口板塊拆解</h3>
+            <div class="btn-row">
+              <button type="button" class="btn is-active" id="imp-btn-net" aria-pressed="true" onclick="setImportView('net')">實質淨進口（1 兆 581 億美元）</button>
+              <button type="button" class="btn" id="imp-btn-gross" aria-pressed="false" onclick="setImportView('gross')">含轉口總值（1.4 兆美元）</button>
+            </div>
+          </div>
+
+          <p class="scroll-hint">圖表可左右滑動，完整數值可展開下方表格。</p>
+          <div class="chart-scroll chart-scroll--import" role="region" tabindex="0" aria-label="半導體進口圖表，可左右滑動"><div class="chart-wrap">
+            <canvas role="img" id="import-chart" aria-label="2025 全球半導體進口板塊分佈圖"></canvas>
+          </div></div>
+          <details class="brief-details chart-data"><summary>查看半導體進口圖表數值</summary>
+            <div class="brief-table-wrap" role="region" tabindex="0" aria-label="半導體進口數值，可左右滑動"><table class="brief-table" aria-label="半導體進口圖表數值"><thead><tr><th scope="col">項目</th><th scope="col">億美元</th></tr></thead><tbody id="import-data-rows"><tr><th scope="row">中國實質進口（約 40%）</th><td>4,232</td></tr><tr><th scope="row">台灣實質進口（12.2%）</th><td>1,291</td></tr><tr><th scope="row">美／韓／日／東南亞與其他（約 47.8%）</th><td>5,058</td></tr></tbody></table></div></details>
+          <p class="chart-caption" id="import-caption">
+            扣除香港 2,700 億美元純轉口及新加坡 1,300 多億美元中 80% 轉口後，實質盤面為 1 兆 581 億美元：中國佔 40%、台灣佔 12.2%，東南亞以越南（居首）、馬來西亞、泰國外商組裝為主。
+          </p>
+
+          <p class="scroll-hint">表格可左右滑動。</p><div class="brief-table-wrap" role="region" tabindex="0" aria-label="建廠壁壘比較，可左右滑動">
+            <table class="brief-table" aria-label="先進晶圓廠建廠壁壘比較">
+              <thead>
+                <tr>
+                  <th>區域</th>
+                  <th>建廠週期</th>
+                  <th>資金門檻與聚落條件</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>台灣（新竹–台北廊帶）</strong></td>
+                  <td class="num">約 2 年</td>
+                  <td>3nm/2nm 單廠約 200 億美元；90% 早期聚落＋高鐵串聯中南部＋30 年溝通經驗</td>
+                </tr>
+                <tr>
+                  <td><strong>美國（AZ / 德州）</strong></td>
+                  <td class="num">2.5–3 年</td>
+                  <td>掌握全球終端需求，但地方管線環保需重新磨合且缺乏本地組裝鏈</td>
+                </tr>
+                <tr>
+                  <td><strong>日本（Rapidus 等）</strong></td>
+                  <td class="num">高挑戰</td>
+                  <td>傾力推進多年仍艱辛；黃欽勇評估即便成功，市佔亦僅約 1%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="figure-card" style="margin-bottom: var(--space-lg);">
+            <span class="index-num">歐美原創 × 台灣 Commercialize</span>
+            <h3 class="card-title" style="margin-top: var(--space-xs);">康寧 175 年光纖故事：為何不需自己量產連接器？</h3>
+            <p class="prose" style="font-size: 0.9375rem; margin-bottom: var(--space-sm);">
+              NVIDIA 投資擁有 175 年歷史的玻璃與光纖大廠<strong>康寧（Corning）32 億美元</strong>，帶動康寧股價從最低 6–7 美元一度漲至約 200 美元。黃欽勇親赴紐約上州小鎮考察兩天後直言：僅有 7,000 多名員工的康寧不應自己量產光纖連接器，應交給嚴守智慧財產權、法規健全且最擅長<strong>將技術商業化（Commercialize）</strong>的台灣代工。
+            </p>
+            <p style="font-size: 0.875rem; color: var(--secondary); font-weight: 600; margin: 0;">
+              這正是台灣在世界經濟的精準定位：不偷技術，而是幫原創大廠把實驗室突破做到全球量產。
+            </p>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="card-title">「天、地、人」戰略對話檢視</h3>
+            <div class="btn-row" role="tablist" aria-label="天地人三維框架" style="margin: var(--space-sm) 0 var(--space-md);">
+              <button type="button" class="btn is-active" role="tab" aria-selected="true" id="tdr-tab-tian" onclick="selectTdr('tian')">天 · 大國定規則</button>
+              <button type="button" class="btn" role="tab" aria-selected="false" id="tdr-tab-di" onclick="selectTdr('di')">地 · 45% 命脈綁定</button>
+              <button type="button" class="btn" role="tab" aria-selected="false" id="tdr-tab-ren" onclick="selectTdr('ren')">人 · 能源與社會信任</button>
+            </div>
+            <div id="tdr-panel" class="aside-box" aria-live="polite" style="margin-top: 0;">
+              <h4 id="tdr-title" style="margin: 0 0 var(--space-xs); font-family: var(--font-headline);">天：美中角力定規則，台灣持中庸之道</h4>
+              <p id="tdr-body" class="prose" style="margin-bottom: 0; font-size: 0.9375rem;">
+                大國（美國與中國）決定地緣遊戲規則。面對台灣前 3 季 GDP 高成長 13%–14% 的亮眼成績，黃欽勇引用「執兩用中」提醒台灣應保持低調內斂、不單一過度張揚半導體，而是強調完整供應鏈實力。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-xl); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <div style="max-width: 62ch;">
+          <span class="dossier-pill" style="margin-bottom: var(--space-xs);">TAKEAWAY · 黃金十年第五年</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">台灣很好，台灣會更好：AI 穩健趨勢下的數十年優勢</h3>
+          <p class="prose" style="margin-bottom: 0; font-size: 0.95rem;">
+            黃欽勇提出的「台灣黃金十年」正走到第五年。只要全球人工智慧趨勢維持穩健，憑藉無可替代的資金密度、製造聚落與專業知識庫，台灣在未來仍具備數十年的結構性優勢——但前提是產官學必須以專業語言建立信任，共同解決能源、資金效率與年輕世代接棒的挑戰。
+          </p>
+        </div>
+        <div style="text-align: right;">
+          <span class="kpi-label">黃金十年進度</span>
+          <div class="kpi-value" style="color: var(--secondary);">YEAR 5 / 10+</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="dossier-footer">
+      <div>
+        <strong>資料來源與製作說明：</strong>本互動簡報依據 2026 年 12 月 3 日中廣流行網「理財生活通」（夏韻芬主持）專訪 DIGITIMES 創辦人兼董事長黃欽勇之訪談逐字稿整理編撰，標題主題為「2027 年將是 AI 由規模競賽轉向效率與價值的關鍵一年」。
+      </div>
+      <div>
+        註：文中涉及 2026–2027 年預估數據（如全球 CSP 資本支出比、台灣出口與電子業總產值、Vera Rubin 晶片出貨時程與對韓逆差估值）均忠實反映受訪者於訪談當時之產業估算與推論。
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    /* Helper to resolve CSS color tokens without inline hex values in JS */
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    /* Data definitions using backticks */
+    var KEYWORDS = {
+      energy: {
+        badge: `01 · 算力物理上限`,
+        heading: `電力供給決定資料中心落地的速度`,
+        body: `黃仁勳將 Energy 放在第一順位，點出 AI 競賽的瓶頸已從單純算力轉向電力基礎設施。對台灣而言，國際客戶確實高度關切穩定供電問題，能源已是台灣製造業能否繼續承接全球訂單的戰略前提。`,
+        statLabel: `核心追蹤指標`,
+        statVal: `最優先基礎條件`,
+        statNote: `觀察重點：雲端廠資料中心建置與台灣高密度機櫃電力配套進度。`
+      },
+      memory: {
+        badge: `02 · 稀缺資源重定價`,
+        heading: `Memory 缺貨潮催生「Memory First」設計革命`,
+        body: `高頻寬記憶體（HBM）與 DRAM 漲價推升終端筆電、手機售價，迫使品牌廠尋求台灣降本效率；更深層的影響是，若 2027–2028 年記憶體持續緊缺，晶片設計將全面轉向「用最少記憶體賺最多錢」。`,
+        statLabel: `記憶體結構張力`,
+        statVal: `2027–2028 續缺風險`,
+        statNote: `連動效應：三星營收受惠記憶體上看近 5,000 億美元，台灣對韓逆差估擴至 700 億美元。`
+      },
+      rubin: {
+        badge: `03 · 下一代超級晶片`,
+        heading: `Vera Rubin：2027 年 5–6 月小量出貨關鍵驗收`,
+        body: `訪談提及下一代超級晶片 Vera Rubin 單顆電晶體數達 113 億顆級別複雜架構。對供應鏈而言，真正的檢查點（Checkpoint）不是口號，而是明年 5 至 6 月能否小量正常出貨，以及製造與資料中心接棒廠商的履約節奏。`,
+        statLabel: `關鍵驗收時點`,
+        statVal: `2027 年 5–6 月`,
+        statNote: `檢查重點：小量正常出貨進度、先進封裝與整機櫃交期是否順暢。`
+      }
+    };
+
+    var CHIP_VIEWS = {
+      gpu: `<p class="prose" style="margin-bottom: var(--space-xs);"><strong>NVIDIA 綁定全球最強供應鏈：</strong>從 2023 年 Q1 單季營收 71.9 億美元躍升至近期單季 1,158 億美元（成長 16 倍），黃仁勳是定義全球 AI 市場規格的頂尖高手，被他點名的台灣廠商願意全力備料、投資新廠。</p><p class="prose" style="margin-bottom: 0;">短期內一個季度營收破千億美元的公司不可能隨意砍單，真正的觀察分水嶺落在 <strong>2027 年 5–6 月</strong>：下一代 Vera Rubin 超級晶片能否如期小量正常出貨。</p>`,
+      asic: `<p class="prose" style="margin-bottom: var(--space-xs);"><strong>CSP 自研晶片百花齊放：</strong>除了 NVIDIA GPU，Google 的 TPU、Amazon 等雲端業者積極打造自研晶片，帶動台灣 IC 設計與服務廠（如聯發科）共同受惠，使 AI 晶片版圖走向多元分流。</p><p class="prose" style="margin-bottom: 0;">但無論是 GPU 還是 TPU/ASIC，製造端依然高度集中於台灣的晶圓代工、先進封裝與伺服器組裝生態系，水平分工讓台灣成為最大公約數。</p>`,
+      memory: `<p class="prose" style="margin-bottom: var(--space-xs);"><strong>「Memory First」從規模轉向效率：</strong>當記憶體昂貴且在 2027–2028 年可能持續缺貨，晶片與系統架構不再盲目堆料，而是考量「用最少的記憶體發揮最大效能、賺取最高利潤」。</p><p class="prose" style="margin-bottom: 0;">同時記憶體漲價壓抑筆電與手機銷量，消費性電子為了降本（Cost Down）反而更仰賴全球效率最高的台灣供應鏈。</p>`
+    };
+
+    var SCALE_STEPS = [
+      {
+        title: `01 · Scale In：向晶片內部極限要效率`,
+        desc: `把單顆晶片往內做深，在同樣體積與能耗下壓出最高運算效率與最低單位成本。這正是 2027 年轉向效率導向的物理起點。`,
+        analogy: `知識產業對照：如同過去寫新聞只把單篇內容寫到讓讀者看懂，仍停留在單點效率。`
+      },
+      {
+        title: `02 · Scale Up：強化機櫃內高速互連`,
+        desc: `讓單一系統內晶片與晶片、運算與記憶體之間的連接頻寬越來越強、延遲越來越低，解決「記憶體牆」與熱管理瓶頸。`,
+        analogy: `知識產業對照：新聞（速度）開始串接研究報告（深度），讓內部資訊彼此連結產生加乘價值。`
+      },
+      {
+        title: `03 · Scale Out：外部機櫃與叢集擴張`,
+        desc: `讓外部機器與機器、機櫃與機櫃之間透過高速網路與光通訊（如康寧光纖與台灣連接器）無縫串聯，形成大規模運算叢集。`,
+        analogy: `知識產業對照：發現單打獨鬥打不過 Google 與 Meta，媒體與智庫也必須跨界結盟，打造新平台。`
+      },
+      {
+        title: `04 · Scale Across：跨機房協同與全球佈局`,
+        desc: `將資料中心與資料中心跨區域連成一體調度算力；硬體之外，資訊平台也必須「打國際盃」直接服務全球科技總部。`,
+        analogy: `知識產業對照：DIGITIMES 英文網站 10 月份單月造訪達 345 萬人次，讀者遍及世界一線科技大廠。`
+      }
+    ];
+
+    var INTEL_STEPS = [
+      {
+        title: `01 · Information（基礎資訊）：看後照鏡的時代`,
+        desc: `40 年前老闆要求研究沒去過的拉丁美洲 PC 市場，只能去圖書室翻英文電腦雜誌。Information 只要看得懂文字就能取得，但本質上是在「看後照鏡」。`,
+        example: `翻閱既有公開雜誌與零散即時新聞，一天發 8 則同質新聞，無法形成決策護城河。`
+      },
+      {
+        title: `02 · Intelligence（結構化情報）：注入經驗與智庫基因`,
+        desc: `資策會資訊市場情報中心當年由前 IBM 副總裁曹先生建議定名為 Market Intelligence Center（MIC），強調必須是有智慧、經過結構化資料庫檢驗的情報。`,
+        example: `網際網路不是只提供即時新聞，而是一個可以回溯整合近 3 週或近 1 個月脈絡的專業資料庫。`
+      },
+      {
+        title: `03 · Insight（核心洞見）：精準提問串聯知識斷點`,
+        desc: `用 AI 與自有資料庫交互洗鍊，把原本需要幾天的 cross-check 濃縮成精華。但 AI 時代人人都找得到答案，真正的差距在於「你會不會問對問題」。`,
+        example: `一次橫向比較 6 大美系 CSP、6 大台系 EMS、4 家封測廠與 6 家 ABF 載板廠策略，濃縮 31 頁高密度報告。`
+      },
+      {
+        title: `04 · Foresight（前瞻洞察）：比市場早一年看見轉折`,
+        desc: `透過追蹤龍頭財報的自由現金流變化，或比對第一線指標企業的庫存水位，在景氣反轉或資金緊縮全面爆發前一年就做出預判。`,
+        example: `同時監測中國比亞迪、南韓三星、台灣鴻海、美國蘋果，或台灣兩大通路商文曄與大聯大的庫存變化。`
+      }
+    ];
+
+    var BIZ_PILLARS = {
+      define: {
+        kicker: `決定做什麼、不做什麼`,
+        title: `定義台灣供應鏈的全球稀缺性，並鎖定雙語市場`,
+        body: `定義出「台灣供應鏈情報」是美國市場沒有、AI 也難以直接抓取的原生洞察；同時定義市場邊界不只做中文，而是把產研成果轉化為英文版賣向全球科技公司（10 月份英文網站達 345 萬造訪人次）。`,
+        proof: `實證指標：2026 年 12 月初信義計畫區「2027 產業趨勢」論壇吸引 800 人到場、22 位研究員登台，反過來吸引 20 多家媒體、30–40 位記者採訪。`
+      },
+      position: {
+        kicker: `Be Different：有差異才有商機`,
+        title: `不是傳統財經媒體，而是「知識型情報量販」`,
+        body: `明確區隔自身與傳統報紙、雜誌的不同：傳統媒體難以跟上供應鏈瞬息萬變的技術細節，一般讀者也無需讀懂高階晶片電晶體規格；DIGITIMES 定位為「數位雲端」知識量販商，把企業當成專業客戶而非一般受眾。`,
+        proof: `運作結構：每日 100–110 則新聞（速度）＋ 每年 300 多份研究報告（深度）＋ 企業財報資料庫，三隻腳走路。`
+      },
+      price: {
+        kicker: `定義與定位清晰後，就敢合理開價`,
+        title: `從「免費流量 Fuel」轉向百萬至千萬級企業訂閱`,
+        body: `只要能真正幫決策者節省時間（把 3 小時研究壓縮成 30 分鐘）、避開投資陷阱，客戶就願意付費。單一大型企業客戶年費可達數百甚至上千萬元；若能取得台灣 1.55 兆美元電子業產值的「十萬分之一」，即具極高毛利。`,
+        proof: `擴散槓桿：一旦擁有龐大企業通路，既有客戶每家只要多加 10 萬元即可購買延伸資料庫，形成強大的通路變現複利。`
+      }
+    };
+
+    var TDR_VIEWS = {
+      tian: {
+        title: `天：美中角力定規則，台灣持「執兩用中」`,
+        body: `美國與中國兩大國決定全球地緣遊戲規則。面對台灣前 3 季 GDP 高成長 13%–14% 的亮眼成績，黃欽勇引用「執兩用中」提醒台灣應保持低調內斂、不單一過度張揚半導體，而是強調完整供應鏈實力，讓國際夥伴看見「後廚」不可替代的協作價值。`
+      },
+      di: {
+        title: `地：台灣 25% + 南韓 20% = 45% 的命脈防線`,
+        body: `當美國東部大型科技設備商 CEO 擔憂台灣地緣政治風險時，黃欽勇直接以對方營收結構反問：「台灣佔你們營收 25%、南韓佔 20%，且南韓大量晶片賣給台灣。若台灣出事、南韓也撐不住，你們等於失去 45% 核心客戶，公司能活嗎？」對方聽完隨即邀請他赴董事會簡報。`
+      },
+      ren: {
+        title: `人：用中立專業語言溝通能源與接棒共識`,
+        body: `面對客戶對缺電的真實擔憂與社會互信不足，公共機構必須用聽得懂的專業語言溝通，不流於政治口水。黃欽勇肯定童子賢投入深入研究的態度，並指出小型核電廠（SMR）等新能源安全性提升；同時透過改組董事會引入跨界專家，把經驗傳遞給 50 歲世代接棒。`
+      }
+    };
+
+    /* State variables */
+    var capexChartInstance = null;
+    var importChartInstance = null;
+    var currentCapexPct = 105;
+    var currentMacroMode = 'tight';
+
+    /* Section 01: Capex Simulator handlers (hoisted functions) */
+    function applyCapexPreset(pct, macro, btnEl) {
+      currentCapexPct = pct;
+      currentMacroMode = macro;
+      var slider = document.getElementById('slider-capex');
+      var num = document.getElementById('input-capex');
+      if (slider) slider.value = pct;
+      if (num) num.value = pct;
+
+      var presetIds = ['preset-2025', 'preset-2027', 'preset-extreme'];
+      for (var i = 0; i < presetIds.length; i++) {
+        var b = document.getElementById(presetIds[i]);
+        if (b) b.classList.remove('is-active');
+      }
+      if (btnEl) btnEl.classList.add('is-active');
+
+      setMacroMode(macro);
+    }
+
+    function syncCapexFromSlider(val) {
+      var parsed = Math.max(60, Math.min(120, Number(val) || 105));
+      currentCapexPct = parsed;
+      var num = document.getElementById('input-capex');
+      if (num) num.value = parsed;
+      clearPresetActive();
+      updateCapexSimulation();
+    }
+
+    function syncCapexFromNumber(val) {
+      if (val === '' || !Number.isFinite(Number(val))) return;
+      var parsed = Math.round(Math.max(60, Math.min(120, Number(val))));
+      currentCapexPct = parsed;
+      document.getElementById('slider-capex').value = parsed;
+      updateCapexSimulation();
+    }
+
+    function commitCapexNumber() {
+      var input = document.getElementById('input-capex');
+      if (input.value !== '') syncCapexFromNumber(input.value);
+      input.value = currentCapexPct;
+    }
+
+    function syncPresetState() {
+      var presets = [['preset-2025', 68, 'base'], ['preset-2027', 105, 'tight'], ['preset-extreme', 115, 'tight']];
+      presets.forEach(function (preset) {
+        var button = document.getElementById(preset[0]);
+        var active = currentCapexPct === preset[1] && currentMacroMode === preset[2];
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    function clearPresetActive() {
+      var presetIds = ['preset-2025', 'preset-2027', 'preset-extreme'];
+      for (var i = 0; i < presetIds.length; i++) {
+        var b = document.getElementById(presetIds[i]);
+        if (b) b.classList.remove('is-active');
+      }
+    }
+
+    function setMacroMode(mode) {
+      currentMacroMode = mode;
+      var baseBtn = document.getElementById('macro-base');
+      var tightBtn = document.getElementById('macro-tight');
+      if (baseBtn) {
+        baseBtn.setAttribute('aria-pressed', mode === 'base' ? 'true' : 'false');
+        baseBtn.classList.toggle('is-active', mode === 'base');
+      }
+      if (tightBtn) {
+        tightBtn.setAttribute('aria-pressed', mode === 'tight' ? 'true' : 'false');
+        tightBtn.classList.toggle('is-active', mode === 'tight');
+      }
+      updateCapexSimulation();
+    }
+
+    function updateCapexSimulation() {
+      syncPresetState();
+      document.getElementById('capex-data-current').textContent = currentCapexPct + '%';
+      var fcfMargin = 100 - currentCapexPct;
+      var fcfEl = document.getElementById('out-fcf');
+      var wcEl = document.getElementById('out-wc');
+      var regimeEl = document.getElementById('out-regime');
+
+      /* Working capital scales linearly from Wistron benchmark: 68% -> $100B(100億), 103% -> $200B(200億) */
+      var wcVal = Math.round(100 + ((currentCapexPct - 68) / 35) * 100);
+      if (currentMacroMode === 'tight') wcVal = Math.round(wcVal * 1.05);
+      if (wcVal < 80) wcVal = 80;
+
+      if (fcfEl) {
+        fcfEl.className = 'sim-metric-val';
+        if (fcfMargin > 10) {
+          fcfEl.textContent = `+` + fcfMargin + `%（現金充裕）`;
+          fcfEl.classList.add('status-positive');
+        } else if (fcfMargin >= 0) {
+          fcfEl.textContent = `+` + fcfMargin + `%（邊際緊縮）`;
+          fcfEl.classList.add('status-warning');
+        } else {
+          fcfEl.textContent = fcfMargin + `%（負自由現金流）`;
+          fcfEl.classList.add('status-error');
+        }
+      }
+
+      if (wcEl) {
+        wcEl.textContent = wcVal + ` 億美元`;
+      }
+
+      if (regimeEl) {
+        regimeEl.className = 'sim-metric-val';
+        if (currentCapexPct >= 100 && currentMacroMode === 'tight') {
+          regimeEl.textContent = `嚴選高資本報酬與千金升級股`;
+          regimeEl.classList.add('status-error');
+        } else if (currentCapexPct >= 100) {
+          regimeEl.textContent = `效率優先：考驗融資與備料能力`;
+          regimeEl.classList.add('status-warning');
+        } else {
+          regimeEl.textContent = `規模擴張期：硬體產能全速拉貨`;
+          regimeEl.classList.add('status-positive');
+        }
+      }
+
+      if (capexChartInstance) {
+        capexChartInstance.data.datasets[0].data = [68, 102, currentCapexPct];
+        capexChartInstance.update();
+      }
+    }
+
+    /* Section 02: Keyword & Chip view handlers */
+    function selectKeyword(key) {
+      var data = KEYWORDS[key];
+      if (!data) return;
+
+      var keys = ['energy', 'memory', 'rubin'];
+      for (var i = 0; i < keys.length; i++) {
+        var tab = document.getElementById('kw-tab-' + keys[i]);
+        if (tab) tab.setAttribute('aria-selected', keys[i] === key ? 'true' : 'false');
+      }
+
+      var badge = document.getElementById('kw-badge');
+      var heading = document.getElementById('kw-heading');
+      var body = document.getElementById('kw-body');
+      var statLabel = document.getElementById('kw-stat-label');
+      var statVal = document.getElementById('kw-stat-val');
+      var statNote = document.getElementById('kw-stat-note');
+
+      if (badge) badge.textContent = data.badge;
+      if (heading) heading.textContent = data.heading;
+      if (body) body.textContent = data.body;
+      if (statLabel) statLabel.textContent = data.statLabel;
+      if (statVal) statVal.textContent = data.statVal;
+      if (statNote) statNote.textContent = data.statNote;
+    }
+
+    function setChipView(mode) {
+      var modes = ['gpu', 'asic', 'memory'];
+      for (var i = 0; i < modes.length; i++) {
+        var btn = document.getElementById('chip-btn-' + modes[i]);
+        if (btn) {
+          var active = modes[i] === mode;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.classList.toggle('is-active', active);
+        }
+      }
+      var panel = document.getElementById('chip-panel');
+      if (panel && CHIP_VIEWS[mode]) {
+        panel.innerHTML = CHIP_VIEWS[mode];
+      }
+    }
+
+    /* Section 03: Scale & Intelligence Steppers */
+    function selectScaleStep(idx) {
+      var item = SCALE_STEPS[idx];
+      if (!item) return;
+
+      for (var i = 0; i < 4; i++) {
+        var tab = document.getElementById('scale-tab-' + i);
+        if (tab) tab.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        var node = document.getElementById('svg-scale-' + i);
+        if (node) {
+          if (i === idx) node.classList.add('is-active');
+          else node.classList.remove('is-active');
+        }
+      }
+
+      var title = document.getElementById('scale-detail-title');
+      var desc = document.getElementById('scale-detail-desc');
+      var analogy = document.getElementById('scale-detail-analogy');
+      if (title) title.textContent = item.title;
+      if (desc) desc.textContent = item.desc;
+      if (analogy) analogy.textContent = item.analogy;
+    }
+
+    function selectIntelStep(idx) {
+      var item = INTEL_STEPS[idx];
+      if (!item) return;
+
+      for (var i = 0; i < 4; i++) {
+        var tab = document.getElementById('intel-tab-' + i);
+        if (tab) tab.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      }
+
+      var title = document.getElementById('intel-title');
+      var desc = document.getElementById('intel-desc');
+      var ex = document.getElementById('intel-example');
+      if (title) title.textContent = item.title;
+      if (desc) desc.textContent = item.desc;
+      if (ex) ex.textContent = item.example;
+    }
+
+    /* Section 04: Business Model Pillars */
+    function selectBizPillar(key) {
+      var item = BIZ_PILLARS[key];
+      if (!item) return;
+
+      var keys = ['define', 'position', 'price'];
+      for (var i = 0; i < keys.length; i++) {
+        var tab = document.getElementById('biz-tab-' + keys[i]);
+        if (tab) {
+          var active = keys[i] === key;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.classList.toggle('is-active', active);
+        }
+      }
+
+      var kicker = document.getElementById('biz-kicker');
+      var title = document.getElementById('biz-title');
+      var body = document.getElementById('biz-body');
+      var proof = document.getElementById('biz-proof');
+      if (kicker) kicker.textContent = item.kicker;
+      if (title) title.textContent = item.title;
+      if (body) body.textContent = item.body;
+      if (proof) proof.textContent = item.proof;
+    }
+
+    /* Section 05: Import Chart & Tian-Di-Ren */
+    function setImportView(view) {
+      var netBtn = document.getElementById('imp-btn-net');
+      var grossBtn = document.getElementById('imp-btn-gross');
+      if (netBtn) {
+        netBtn.setAttribute('aria-pressed', view === 'net' ? 'true' : 'false');
+        netBtn.classList.toggle('is-active', view === 'net');
+      }
+      if (grossBtn) {
+        grossBtn.setAttribute('aria-pressed', view === 'gross' ? 'true' : 'false');
+        grossBtn.classList.toggle('is-active', view === 'gross');
+      }
+
+      var caption = document.getElementById('import-caption');
+      var chartData = { labels: [], datasets: [{}] };
+      if (importChartInstance) chartData = importChartInstance.data;
+
+      if (view === 'net') {
+        chartData.labels = [
+          `中國實質進口 (~40%)`,
+          `台灣實質進口 (12.2%)`,
+          `美/韓/日/東南亞與其他 (~47.8%)`
+        ];
+        chartData.datasets[0].data = [4232, 1291, 5058];
+        chartData.datasets[0].label = `億美元（總計 1 兆 581 億美元）`;
+        if (caption) {
+          caption.textContent = `扣除香港 2,700 億美元純轉口及新加坡 1,300 多億美元中 80% 轉口後，實質盤面為 1 兆 581 億美元：中國佔 40%、台灣佔 12.2%，東南亞以越南（居首）、馬來西亞、泰國外商組裝為主。`;
+        }
+      } else {
+        chartData.labels = [
+          `實質非轉口進口盤面`,
+          `香港純轉口進口`,
+          `新加坡轉口部分 (約 80%)`
+        ];
+        chartData.datasets[0].data = [10581, 2700, 1040];
+        chartData.datasets[0].label = `億美元（名目總計約 1.4 兆美元）`;
+        if (caption) {
+          caption.textContent = `2025 年全球半導體名目總進口值約 1.4 兆美元，但其中香港（2,700 億美元）為純轉口、新加坡（1,300 多億美元）有 80% 為轉口貿易，必須先扣除才能看清真實製造版圖。`;
+        }
+      }
+      document.getElementById('import-data-rows').replaceChildren();
+      chartData.labels.forEach(function (label, index) {
+        var row = document.createElement('tr');
+        var heading = document.createElement('th');
+        heading.scope = 'row';
+        heading.textContent = label;
+        var value = document.createElement('td');
+        value.textContent = chartData.datasets[0].data[index].toLocaleString('en-US');
+        row.append(heading, value);
+        document.getElementById('import-data-rows').append(row);
+      });
+      if (importChartInstance) importChartInstance.update();
+    }
+
+    function selectTdr(key) {
+      var item = TDR_VIEWS[key];
+      if (!item) return;
+
+      var keys = ['tian', 'di', 'ren'];
+      for (var i = 0; i < keys.length; i++) {
+        var tab = document.getElementById('tdr-tab-' + keys[i]);
+        if (tab) {
+          var active = keys[i] === key;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.classList.toggle('is-active', active);
+        }
+      }
+
+      var title = document.getElementById('tdr-title');
+      var body = document.getElementById('tdr-body');
+      if (title) title.textContent = item.title;
+      if (body) body.textContent = item.body;
+    }
+
+    /* Initialize Charts & Scroll Reveal on DOM ready */
+    function initPage() {
+      var data1 = getToken('--data-1');
+      var data2 = getToken('--data-2');
+      var data3 = getToken('--data-3');
+      var data4 = getToken('--data-4');
+      var contextColor = getToken('--data-context');
+      var textColor = getToken('--on-surface');
+      var mutedColor = getToken('--on-surface-variant');
+      var gridColor = getToken('--outline-variant');
+
+      if (typeof Chart !== 'undefined') {
+        Chart.defaults.font.family = getToken('--font-label');
+        Chart.defaults.color = mutedColor;
+
+        var capexCanvas = document.getElementById('capex-chart');
+        if (capexCanvas) {
+          capexChartInstance = new Chart(capexCanvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: [`2025 年實績`, `2026 年預估`, `2027 情境模擬`],
+              datasets: [
+                {
+                  label: `CapEx 佔營業利益 (%)`,
+                  data: [68, 102, 105],
+                  backgroundColor: [data1, data2, data4],
+                  borderRadius: 3,
+                  barPercentage: 0.55
+                },
+                {
+                  label: `營業利益 100% 臨界線`,
+                  data: [100, 100, 100],
+                  type: 'line',
+                  borderColor: textColor,
+                  borderWidth: 1.5,
+                  borderDash: [5, 4],
+                  pointRadius: 0,
+                  fill: false
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  position: 'top',
+                  align: 'start',
+                  labels: { boxWidth: 12, color: textColor }
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 130,
+                  grid: { color: gridColor },
+                  ticks: {
+                    callback: function (v) { return v + '%'; }
+                  }
+                },
+                x: {
+                  grid: { display: false }
+                }
+              }
+            }
+          });
+        }
+
+        var importCanvas = document.getElementById('import-chart');
+        if (importCanvas) {
+          importChartInstance = new Chart(importCanvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: [
+                `中國實質進口 (~40%)`,
+                `台灣實質進口 (12.2%)`,
+                `美/韓/日/東南亞與其他 (~47.8%)`
+              ],
+              datasets: [
+                {
+                  label: `億美元（總計 1 兆 581 億美元）`,
+                  data: [4232, 1291, 5058],
+                  backgroundColor: [data4, data1, contextColor],
+                  borderRadius: 3,
+                  barPercentage: 0.6
+                }
+              ]
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  position: 'top',
+                  align: 'start',
+                  labels: { boxWidth: 12, color: textColor }
+                }
+              },
+              scales: {
+                x: {
+                  beginAtZero: true,
+                  grid: { color: gridColor },
+                  ticks: {
+                    callback: function (v) { return v + ' 億'; }
+                  }
+                },
+                y: {
+                  grid: { display: false },
+                  ticks: { color: textColor }
+                }
+              }
+            }
+          });
+        }
+      }
+
+      /* Progressive scroll reveal using IntersectionObserver */
+      if ('IntersectionObserver' in window) {
+        var sections = document.querySelectorAll('.reveal-section');
+        var observer = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.remove('is-pending');
+              observer.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.08 });
+
+        for (var j = 0; j < sections.length; j++) {
+          var rect = sections[j].getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.92) {
+            sections[j].classList.add('is-pending');
+          }
+          observer.observe(sections[j]);
+        }
+      }
+    }
+
+
+    function initAccessibleControls() {
+      var panels = ['kw-panel', 'scale-detail', 'intel-detail', 'biz-panel', 'tdr-panel'];
+      document.querySelectorAll('[role="tablist"]').forEach(function (list, index) {
+        var tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+        var panel = document.getElementById(panels[index]);
+        panel.setAttribute('role', 'tabpanel');
+        panel.tabIndex = 0;
+        function syncTabs() {
+          tabs.forEach(function (tab) {
+            var selected = tab.getAttribute('aria-selected') === 'true';
+            tab.tabIndex = selected ? 0 : -1;
+            tab.setAttribute('aria-controls', panel.id);
+            if (selected) panel.setAttribute('aria-labelledby', tab.id);
+          });
+        }
+        list.addEventListener('click', syncTabs);
+        list.addEventListener('keydown', function (event) {
+          var current = tabs.indexOf(document.activeElement);
+          if (current < 0) return;
+          var next = current;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (current + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (current + tabs.length - 1) % tabs.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          tabs[next].focus();
+          tabs[next].click();
+        });
+        syncTabs();
+      });
+      updateCapexSimulation();
+      setImportView('net');
+    }
+
+    document.addEventListener('DOMContentLoaded', function () { initPage(); initAccessibleControls(); });
+  </script>
+</body>
+</html>
